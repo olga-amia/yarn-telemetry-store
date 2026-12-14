@@ -1,0 +1,46 @@
+.card {
+  border: 1px solid #c9b89c;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  background-color: blanchedalmond;
+  color: #2b2118;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.meta {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.price {
+  margin: 0;
+  font-weight: 600;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(43, 33, 24, 0.15);
+}
+
+.link {
+  color: #5a381e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+

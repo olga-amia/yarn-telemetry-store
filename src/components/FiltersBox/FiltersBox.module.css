@@ -1,0 +1,9 @@
+.select {
+  padding: 6px 10px;
+  border: 1px solid #b59f7e;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #2b2118;
+  font-size: 0.95rem;
+  cursor: pointer;
+}

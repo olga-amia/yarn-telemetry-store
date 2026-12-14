@@ -1,69 +1,70 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client"
+import { initialItems } from "@/data/yarns_database";
+import YarnCard from "@/components/YarnCard/YarnCard";
+import FavoriteList from "@/components/FavoriteList/FavoriteList";
+import Header from "@/components/Header/Header";
+import { useState } from "react";
+import FilterBox from "@/components/FiltersBox/FiltersBox";
 
-export default function Home() {
+
+export default function HomePage() {
+
+  const [color, setColor] = useState('All')
+  let items = (color === "All" ? initialItems : initialItems.filter(el => el.color === color))
+
+  const [sortType, setSortType] = useState('price_d')
+  items = (sortType === "price_d" ? items : sortType === "price_l2h" ? items.toSorted((a, b) => a.price - b.price) : items.toSorted((a, b) => b.price - a.price))
+  console.log(items)
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.js</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <>
+      <Header totalCount={initialItems.length} color={color} setColor={setColor}/>
+      <FilterBox color={color} setColor={setColor} setSortType={setSortType}/>
+
+      <main>
+        <h1>Yarn Catalog</h1>
+
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
+            gap: "12px",
+            marginTop: "16px",
+          }}
           >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          {items.map((item) => (
+            <YarnCard key={item.id} yarn={item} />
+          ))}
         </div>
+
+        <h1>Favorites list</h1>
+        <div
+          style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
+          gap: "12px",
+          marginTop: "16px",
+          }}
+          >
+          <FavoriteList favs={['6', '8', '10']} />
+        </div>
+        {/* <h1>White</h1>
+
+        <div>
+          {initialItems
+            .filter((item) => item.color === "White")
+            .map((item) => (
+              <YarnCard key={item.id} yarn={item} />
+            ))}
+        </div>
+
+        <h1>Total sum</h1>
+        <div>
+          {initialItems
+          .filter((item) => ( item.color === "White"))
+          .reduce((acc, item) => {return acc + item.price}, 0)}
+        </div> */}
       </main>
-    </div>
+    </>
   );
 }

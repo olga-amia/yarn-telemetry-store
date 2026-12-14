@@ -1,0 +1,28 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  border-bottom: 1px solid #c9b89c;
+  margin-bottom: 16px;
+  background-color: #fffaf2;
+  color: #2b2118;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #5a381e;
+  text-decoration: none;
+}
+
+.brand:hover {
+  text-decoration: underline;
+}
+
+.total {
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
