@@ -3,9 +3,9 @@ import { initialItems } from "@/data/yarns_database";
 import YarnCard from "@/components/YarnCard/YarnCard";
 import FavoriteList from "@/components/FavoriteList/FavoriteList";
 import Header from "@/components/Header/Header";
-import { useState } from "react";
+import { useState, useContext, createContext} from "react";
 import FilterBox from "@/components/FiltersBox/FiltersBox";
-
+import { FilterContext } from '../context/FilterContext.js';
 
 export default function HomePage() {
 
@@ -14,12 +14,16 @@ export default function HomePage() {
 
   const [sortType, setSortType] = useState('price_d')
   items = (sortType === "price_d" ? items : sortType === "price_l2h" ? items.toSorted((a, b) => a.price - b.price) : items.toSorted((a, b) => b.price - a.price))
-  console.log(items)
+
 
   return (
     <>
-      <Header totalCount={initialItems.length} color={color} setColor={setColor}/>
-      <FilterBox color={color} setColor={setColor} setSortType={setSortType}/>
+      <Header totalCount={initialItems.length} />
+
+      <FilterContext.Provider value={{ color, setColor, sortType, setSortType }}>
+        <FilterBox />
+      </FilterContext.Provider>
+        
 
       <main>
         <h1>Yarn Catalog</h1>
@@ -31,7 +35,7 @@ export default function HomePage() {
             gap: "12px",
             marginTop: "16px",
           }}
-          >
+        >
           {items.map((item) => (
             <YarnCard key={item.id} yarn={item} />
           ))}
@@ -40,12 +44,12 @@ export default function HomePage() {
         <h1>Favorites list</h1>
         <div
           style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
-          gap: "12px",
-          marginTop: "16px",
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
+            gap: "12px",
+            marginTop: "16px",
           }}
-          >
+        >
           <FavoriteList favs={['6', '8', '10']} />
         </div>
         {/* <h1>White</h1>
