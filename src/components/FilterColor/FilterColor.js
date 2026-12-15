@@ -1,6 +1,7 @@
 "use client"
 import { FilterContext } from '../../context/FilterContext.js';
 import { useContext } from 'react';
+import styles from "./FilterColor.module.css";
 
 export default function FilterByColor() {
 
@@ -11,10 +12,11 @@ export default function FilterByColor() {
   }
 
   return (
-    <select onChange={ChangeColor} >
+    <select onChange={ChangeColor} className={styles.select}>
       <option value="All">All</option>
-      <option value="White">White</option>
+      <option value="Black">Black</option>
       <option value="Green">Green</option>
+      <option value="White">White</option>
       <option value="Yellow">Yellow</option>
     </select>
   )

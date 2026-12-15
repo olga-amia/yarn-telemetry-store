@@ -9,6 +9,7 @@ export default function Header({ totalCount }) {
         Yarn Catalog
       </Link>
 
+      <Link className={styles.favoritesLink} href="/favorites">Favorites</Link>
       <span className={styles.total}>Total items: {totalCount}</span>
     </header>
   );

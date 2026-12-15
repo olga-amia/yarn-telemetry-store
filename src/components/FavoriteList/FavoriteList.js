@@ -7,7 +7,14 @@ export default function FavoriteList(props) {
     .filter(Boolean);
 
   return (
-    <div>
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
+        gap: "12px",
+        marginTop: "16px",
+      }}
+    >
       {favoriteYarns.map((yarn) => (
         <YarnCard key={yarn.id} yarn={yarn} />
       ))}

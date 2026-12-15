@@ -5,17 +5,19 @@ import { FavoriteButton } from "../FavoriteButton/FavoriteButton";
 export default function YarnCard(props) {
   return (
     <article className={styles.card}>
-      <h3 className={styles.title}>{props.yarn.company}</h3>
-      <p className={styles.meta}>Color: {props.yarn.color}</p>
-      <p className={styles.price}>Price: {props.yarn.price}</p>
-
-      <div className={styles.footer}>
-        <Link className={styles.link} href={`/items/${props.yarn.id}`}>
-          See more...
-        </Link>
-
-        <FavoriteButton/>        
+      <div className={styles.favoriteSlot}>
+        <FavoriteButton yarnId={props.yarn.id} />
       </div>
+
+      <h3 className={styles.title}>
+        <Link className={styles.cardLink} href={`/items/${props.yarn.id}`}>
+          {props.yarn.company}
+        </Link>
+      </h3>
+
+      <p className={styles.meta}>Color: {props.yarn.color}</p>
+
+      <p className={styles.price}>${props.yarn.price}</p>
     </article>
   );
 }

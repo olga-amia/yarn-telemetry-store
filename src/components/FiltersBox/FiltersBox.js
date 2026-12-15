@@ -1,6 +1,6 @@
 "use client"
-import FilterByColor from "../ColorFilter/ColorFilter";
-import FilterByPrice from "../PriceFilter/PriceFilter";
+import FilterByColor from "../FilterColor/FilterColor";
+import FilterByPrice from "../FilterPrice/FilterPrice";
 import styles from "./FiltersBox.module.css";
 
 export default function FilterBox() {

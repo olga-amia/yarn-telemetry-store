@@ -1,7 +1,6 @@
 "use client"
 import { initialItems } from "@/data/yarns_database";
 import YarnCard from "@/components/YarnCard/YarnCard";
-import FavoriteList from "@/components/FavoriteList/FavoriteList";
 import Header from "@/components/Header/Header";
 import { useState, useContext, createContext} from "react";
 import FilterBox from "@/components/FiltersBox/FiltersBox";
@@ -40,34 +39,6 @@ export default function HomePage() {
             <YarnCard key={item.id} yarn={item} />
           ))}
         </div>
-
-        <h1>Favorites list</h1>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
-            gap: "12px",
-            marginTop: "16px",
-          }}
-        >
-          <FavoriteList favs={['6', '8', '10']} />
-        </div>
-        {/* <h1>White</h1>
-
-        <div>
-          {initialItems
-            .filter((item) => item.color === "White")
-            .map((item) => (
-              <YarnCard key={item.id} yarn={item} />
-            ))}
-        </div>
-
-        <h1>Total sum</h1>
-        <div>
-          {initialItems
-          .filter((item) => ( item.color === "White"))
-          .reduce((acc, item) => {return acc + item.price}, 0)}
-        </div> */}
       </main>
     </>
   );

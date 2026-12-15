@@ -1,0 +1,27 @@
+.select {
+  padding: 7px 12px;
+  border: 1px solid #b59f7e;
+  border-radius: 8px;
+  background-color: #fffaf2;
+  color: #2b2118;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.select:hover {
+  background-color: #f6e7cf;
+  border-color: #8c6d46;
+}
+
+.select:focus {
+  outline: none;
+  border-color: #5a381e;
+  box-shadow: 0 0 0 3px rgba(90, 56, 30, 0.18);
+}
+
+.select option {
+  background-color: #fffaf2;
+  color: #2b2118;
+}
